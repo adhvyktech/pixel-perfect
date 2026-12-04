@@ -61,8 +61,12 @@ export function Header() {
             <img
               src={logoUrl}
               alt="D’Dezignz Interiors"
+              style={{
+                filter:
+                  "drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 5px rgba(255,255,255,0.95)) drop-shadow(0 0 14px rgba(255,255,255,0.7))",
+              }}
               className={cn(
-                "w-auto object-contain transition-all duration-500 group-hover:scale-[1.02] drop-shadow-[0_0_2px_rgba(255,255,255,0.95)] drop-shadow-[0_0_10px_rgba(255,255,255,0.75)]",
+                "w-auto object-contain transition-all duration-500 group-hover:scale-[1.02]",
                 scrolled ? "h-10 md:h-11" : "h-12 md:h-15"
               )}
             />
@@ -187,7 +191,11 @@ export function Header() {
             <img
               src={logoUrl}
               alt="D’Dezignz Interiors"
-              className="h-10 w-auto drop-shadow-[0_0_2px_rgba(255,255,255,0.95)] drop-shadow-[0_0_10px_rgba(255,255,255,0.75)]"
+              style={{
+                filter:
+                  "drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 5px rgba(255,255,255,0.95)) drop-shadow(0 0 14px rgba(255,255,255,0.7))",
+              }}
+              className="h-10 w-auto"
             />
           </Link>
           <button
