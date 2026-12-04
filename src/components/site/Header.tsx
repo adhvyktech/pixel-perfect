@@ -62,7 +62,7 @@ export function Header() {
               src={logoUrl}
               alt="D’Dezignz Interiors"
               className={cn(
-                "w-auto object-contain transition-all duration-500 group-hover:scale-[1.02] drop-shadow-[0_1px_12px_rgba(255,255,255,0.5)]",
+                "w-auto object-contain transition-all duration-500 group-hover:scale-[1.02] drop-shadow-[0_0_2px_rgba(255,255,255,0.95)] drop-shadow-[0_0_10px_rgba(255,255,255,0.75)]",
                 scrolled ? "h-10 md:h-11" : "h-12 md:h-15"
               )}
             />
@@ -187,7 +187,7 @@ export function Header() {
             <img
               src={logoUrl}
               alt="D’Dezignz Interiors"
-              className="h-10 w-auto drop-shadow-[0_1px_10px_rgba(255,255,255,0.45)]"
+              className="h-10 w-auto drop-shadow-[0_0_2px_rgba(255,255,255,0.95)] drop-shadow-[0_0_10px_rgba(255,255,255,0.75)]"
             />
           </Link>
           <button

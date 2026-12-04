@@ -14,7 +14,7 @@ export function Footer() {
             <img
               src={logoUrl}
               alt="D’Dezignz Interiors"
-              className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_1px_12px_rgba(255,255,255,0.45)]"
+              className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_0_2px_rgba(255,255,255,0.95)] drop-shadow-[0_0_10px_rgba(255,255,255,0.75)]"
               loading="lazy"
             />
           </Link>
