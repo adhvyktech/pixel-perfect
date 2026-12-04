@@ -6,6 +6,10 @@ export function Reveal({ children, className, as: Tag = "div", delay = 0 }: { ch
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("is-in");
+      return;
+    }
     const io = new IntersectionObserver(
       ([e]) => { if (e?.isIntersecting) { el.classList.add("is-in"); io.disconnect(); } },
       { threshold: 0.12 },

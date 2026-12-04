@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useMemo } from "react";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
 import { categories, projects, imageOf, type Project } from "@/content/site";
 import { PageHero } from "@/components/site/PageHero";
@@ -11,7 +11,18 @@ import { useLightbox, type LightboxItem } from "@/context/LightboxContext";
 
 export function ProjectsPage() {
   const { openLightbox } = useLightbox();
-  const [cat, setCat] = useState<string>("All Projects");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const paramCat = searchParams.get("category");
+  const cat = categories.includes(paramCat as (typeof categories)[number])
+    ? (paramCat as string)
+    : "All Projects";
+  const setCat = (next: string) => {
+    if (next === "All Projects") {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category: next });
+    }
+  };
   const list = useMemo(
     () => (cat === "All Projects" ? projects : projects.filter((p) => p.category === cat)),
     [cat]

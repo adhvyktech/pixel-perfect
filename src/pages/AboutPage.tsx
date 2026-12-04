@@ -1,6 +1,6 @@
 import { images, deviBalaPortrait, deviBalaAward } from "@/content/images";
 import { PageHero } from "@/components/site/PageHero";
-import { Process, Capabilities } from "@/components/site/Sections";
+import { Process, Capabilities, FactoryShowcase, Testimonials } from "@/components/site/Sections";
 import { Closing } from "@/components/site/Closing";
 import { Reveal, Label } from "@/components/site/Reveal";
 import { GalleryImage } from "@/components/lightbox/GalleryImage";
@@ -79,7 +79,7 @@ export function AboutPage() {
               <div>
                 <p className="label text-teal text-[0.65rem]">Track Record & Recognition</p>
                 <p className="font-display text-sm font-semibold text-graphite mt-0.5">Hands-On Client Leadership</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Over 24+ executed residential and commercial spaces across Bengaluru & Tamil Nadu.</p>
+                <p className="text-xs text-muted-foreground mt-0.5">100+ clients served across 10+ years · 4.9/5 Google Rating · Gattahalli In-House Factory.</p>
               </div>
             </div>
           </Reveal>
@@ -129,7 +129,13 @@ export function AboutPage() {
       {/* Signature Process Section */}
       <Process />
 
-      {/* 10 In-House Capabilities Section */}
+      {/* Gattahalli Factory */}
+      <FactoryShowcase />
+
+      {/* Client Testimonials */}
+      <Testimonials />
+
+      {/* In-House Capabilities Section */}
       <Capabilities />
 
       {/* Closing CTA */}

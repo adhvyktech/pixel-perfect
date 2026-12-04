@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { site, services, articles } from "@/content/site";
 import { logoUrl } from "@/content/images";
 import { DotDiamond } from "./Dots";
@@ -7,17 +8,42 @@ export function Footer() {
   return (
     <footer className="bg-graphite text-paper border-t border-line-dark">
       <div className="grid gap-12 px-5 py-16 md:grid-cols-12 md:px-10 md:py-24">
-        {/* Studio Identity & Logo */}
+        {/* Studio Identity & Transparent Logo */}
         <div className="md:col-span-4">
-          <Link to="/" className="inline-flex bg-snow px-4 py-3 border border-line-light/20 shadow-xs transition-opacity hover:opacity-95" aria-label="D’Dezignz Interiors">
-            <img src={logoUrl} alt="D’Dezignz Interiors" className="h-12 md:h-14 w-auto object-contain" loading="lazy" />
+          <Link to="/" className="inline-flex transition-opacity hover:opacity-90" aria-label="D’Dezignz Interiors">
+            <img
+              src={logoUrl}
+              alt="D’Dezignz Interiors"
+              className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_1px_12px_rgba(255,255,255,0.45)]"
+              loading="lazy"
+            />
           </Link>
-          <p className="mt-6 max-w-sm text-stone text-sm leading-relaxed">
-            An interior design studio in Bengaluru, shaping homes and spaces around the way people live. Thoughtful spatial planning, honest materials, and precise execution.
+          <p className="mt-5 font-display text-base font-medium text-paper">
+            {site.tagline}
+          </p>
+          <p className="mt-3 max-w-sm text-stone text-sm leading-relaxed">
+            {site.subTagline}. An interior design studio in Bengaluru with an in-house factory at Gattahalli.
           </p>
           <div className="mt-6 flex items-center gap-3 text-xs uppercase tracking-widest text-teal">
             <span className="size-2 rounded-full bg-teal" />
             <span>Bengaluru · Tamil Nadu</span>
+          </div>
+
+          {/* Social Media Links */}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {site.socials.map((s) => (
+              <a
+                key={s.name}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`D’Dezignz Interiors on ${s.name}`}
+                className="inline-flex items-center gap-1.5 border border-line-dark px-3 py-1.5 text-xs uppercase tracking-wider text-paper/85 transition-colors hover:border-teal hover:text-teal"
+              >
+                {s.name}
+                <ArrowUpRight className="size-3" />
+              </a>
+            ))}
           </div>
         </div>
 
@@ -34,7 +60,7 @@ export function Footer() {
 
         {/* Services */}
         <FooterCol title="Services" className="md:col-span-3">
-          {services.slice(0, 6).map((s) => (
+          {services.slice(0, 7).map((s) => (
             <li key={s.slug}>
               <Link to="/services" className="link-u">
                 {s.title}
@@ -76,7 +102,7 @@ export function Footer() {
       <div className="flex flex-col gap-4 border-t border-line-dark px-5 py-6 text-xs text-stone md:flex-row md:items-center md:justify-between md:px-10">
         <span>© {new Date().getFullYear()} D’Dezignz Interiors. All rights reserved.</span>
         <DotDiamond />
-        <span className="label text-stone/80">Spatial / Form</span>
+        <span className="label text-stone/80">Where Function Meets Beauty</span>
       </div>
     </footer>
   );

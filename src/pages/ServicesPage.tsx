@@ -1,6 +1,6 @@
 import { images } from "@/content/images";
 import { PageHero } from "@/components/site/PageHero";
-import { ServiceIndex, Process } from "@/components/site/Sections";
+import { ServiceIndex, Process, FactoryShowcase, Capabilities } from "@/components/site/Sections";
 import { Closing } from "@/components/site/Closing";
 
 export function ServicesPage() {
@@ -19,7 +19,9 @@ export function ServicesPage() {
         Every decision contributes to how a space works, looks, and feels. From full home spatial transformations to bespoke joinery and lighting.
       </PageHero>
       <ServiceIndex />
+      <FactoryShowcase />
       <Process />
+      <Capabilities />
       <Closing />
     </>
   );

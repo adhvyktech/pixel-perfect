@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Mail, Phone, MapPin, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, Phone, MapPin, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { site, services } from "@/content/site";
 import { logoWithPhoneUrl } from "@/content/images";
 import { DotDiamond } from "@/components/site/Dots";
@@ -128,8 +128,27 @@ export function ContactPage() {
             </li>
           </ul>
 
+          {/* Social Media Links */}
+          <div className="mt-10 pt-8 border-t border-line-dark">
+            <span className="label block text-stone mb-4 text-[0.65rem]">Follow Our Work</span>
+            <div className="flex flex-wrap gap-3">
+              {site.socials.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-line-dark px-3.5 py-2 text-xs uppercase tracking-wider text-paper/85 transition-colors hover:border-teal hover:text-teal"
+                >
+                  {s.name}
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              ))}
+            </div>
+          </div>
+
           {/* Official Hotline Card with Branded Phone Logo */}
-          <div className="mt-12 inline-flex flex-col bg-snow p-5 border border-line-light/20 shadow-sm max-w-xs">
+          <div className="mt-10 inline-flex flex-col bg-snow p-5 border border-line-light/20 shadow-sm max-w-xs">
             <img
               src={logoWithPhoneUrl}
               alt="D’Dezignz Interiors — Direct Studio Line 6363738685"

@@ -1,7 +1,17 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { ArrowUpRight, Plus, Minus, Maximize2 } from "lucide-react";
-import { projects, services, capabilities, imageOf, type Project } from "@/content/site";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Plus, Minus, Maximize2, Star, ChevronLeft, ChevronRight, Check, Factory } from "lucide-react";
+import {
+  projects,
+  services,
+  capabilities,
+  trustMetrics,
+  factoryProcesses,
+  testimonials,
+  reviewSummaryInsights,
+  imageOf,
+  type Project,
+} from "@/content/site";
 import { Reveal, Label } from "./Reveal";
 import { Dots } from "./Dots";
 import { cn } from "@/lib/utils";
@@ -179,7 +189,19 @@ export function ServiceIndex({ tone = "light" }: { tone?: "light" | "dark" }) {
                       {x.title}
                     </span>
                     <span className={cn("grid transition-all duration-500", on ? "mt-4 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-                      <span className="max-w-lg overflow-hidden opacity-85 leading-relaxed text-sm md:text-base">{x.description}</span>
+                      <span className="max-w-lg overflow-hidden">
+                        <span className="block opacity-85 leading-relaxed text-sm md:text-base">{x.description}</span>
+                        {x.highlights && x.highlights.length > 0 && (
+                          <span className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
+                            {x.highlights.map((h) => (
+                              <span key={h} className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-teal">
+                                <Check className="size-3.5 shrink-0" />
+                                {h}
+                              </span>
+                            ))}
+                          </span>
+                        )}
+                      </span>
                     </span>
                   </span>
                   {on ? <Minus className="size-5 shrink-0 text-teal" /> : <Plus className="size-5 shrink-0 opacity-50 group-hover:opacity-100" />}
@@ -293,7 +315,7 @@ export function Capabilities() {
             Every trade is managed and executed under our singular design direction — eliminating contractor disconnects and maintaining exacting tolerances.
           </p>
           <div className="mt-8 hidden md:block border-l-2 border-teal pl-4 py-1 text-xs text-stone uppercase tracking-wider">
-            10 Specialized In-house Disciplines
+            {capabilities.length} In-House Disciplines · One Stop Solution
           </div>
         </div>
 
@@ -320,6 +342,168 @@ export function Capabilities() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Factory Finishing: Gattahalli in-house manufacturing ---------- */
+export function FactoryShowcase() {
+  return (
+    <section className="bg-paper px-5 py-24 md:px-10 md:py-32 border-t border-border">
+      <div className="grid gap-12 md:grid-cols-12 items-start">
+        <div className="md:col-span-5">
+          <Label className="text-brick">Gattahalli Factory</Label>
+          <h2 className="display-md mt-6 text-graphite">
+            Factory finish with <span className="serif-accent text-teal">graded materials.</span>
+          </h2>
+          <p className="mt-6 max-w-md text-muted-foreground leading-relaxed">
+            At D’Dezignz, we operate our own factory at Gattahalli equipped with calibrated machinery and a skilled in-house team — ensuring faster production, cleaner installation, and zero compromise on finish.
+          </p>
+          <div className="mt-8 inline-flex items-center gap-3 border border-border bg-snow px-4 py-3 text-xs uppercase tracking-wider text-graphite">
+            <Factory className="size-4 text-teal shrink-0" />
+            <span>In-House Manufacturing · Gattahalli, Bengaluru</span>
+          </div>
+        </div>
+
+        <div className="md:col-span-7 grid gap-6 sm:grid-cols-3">
+          {factoryProcesses.map((proc) => (
+            <div
+              key={proc.step}
+              className="group border border-border bg-snow p-6 transition-colors hover:border-teal/60"
+            >
+              <span className="font-mono text-xs font-semibold text-teal">{proc.step}</span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-graphite group-hover:text-teal transition-colors">
+                {proc.title}
+              </h3>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{proc.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Testimonials: Flashing Google Reviews & Trust Metrics ---------- */
+export function Testimonials() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % testimonials.length);
+    }, 5500);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  const current = testimonials[active]!;
+
+  return (
+    <section
+      className="bg-graphite-2 px-5 py-24 text-paper md:px-10 md:py-36 border-t border-line-dark"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Trust Metrics Strip */}
+      <div className="grid gap-6 border-b border-line-dark pb-16 sm:grid-cols-2 lg:grid-cols-4">
+        {trustMetrics.map((m) => (
+          <div key={m.label} className="border-l-2 border-teal pl-5 py-1">
+            <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-paper">{m.value}</p>
+            <p className="mt-1 font-display text-sm font-semibold uppercase tracking-wider text-teal">{m.label}</p>
+            <p className="mt-1 text-xs text-stone">{m.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Flashing Google Review Spotlight */}
+      <div className="mt-16 grid gap-12 md:grid-cols-12 items-start">
+        <div className="md:col-span-5">
+          <Label className="text-teal">Client Feedback · Google Reviews</Label>
+          <h2 className="display-lg mt-6">
+            Trust built through <span className="serif-accent text-teal">every project.</span>
+          </h2>
+
+          <div className="mt-6 inline-flex items-center gap-3 border border-line-dark bg-graphite px-4 py-2.5">
+            <div className="flex items-center gap-0.5 text-teal" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-4 fill-teal text-teal" />
+              ))}
+            </div>
+            <span className="font-mono text-xs uppercase tracking-wider text-paper/90">
+              4.9 / 5 Google · 4.8 (41 Ratings)
+            </span>
+          </div>
+
+          <ul className="mt-8 space-y-2.5 text-sm text-paper/75">
+            {reviewSummaryInsights.map((insight) => (
+              <li key={insight} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 size-4 shrink-0 text-teal" />
+                <span>{insight}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-7">
+          <div className="relative border border-line-dark bg-graphite p-7 md:p-10 shadow-lg">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line-dark pb-5">
+              <div>
+                <p className="font-display text-xl font-semibold text-paper">{current.name}</p>
+                <p className="text-xs uppercase tracking-wider text-stone mt-0.5">{current.source}</p>
+              </div>
+              <div className="flex items-center gap-1 text-teal" aria-label={`${current.rating} stars`}>
+                {Array.from({ length: current.rating }).map((_, i) => (
+                  <Star key={i} className="size-4 fill-teal text-teal" />
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-6 font-display text-lg font-medium text-teal">“{current.highlight}”</p>
+            <blockquote className="mt-4 min-h-[7.5rem] text-paper/85 leading-relaxed text-sm md:text-base">
+              {current.quote}
+            </blockquote>
+
+            <div className="mt-8 flex items-center justify-between border-t border-line-dark pt-5">
+              <div className="flex items-center gap-2" role="tablist" aria-label="Select testimonial">
+                {testimonials.map((t, i) => (
+                  <button
+                    key={t.name}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === active}
+                    aria-label={`View review by ${t.name}`}
+                    onClick={() => setActive(i)}
+                    className={cn(
+                      "h-1.5 transition-all duration-300 cursor-pointer",
+                      i === active ? "w-8 bg-teal" : "w-2.5 bg-paper/25 hover:bg-paper/50"
+                    )}
+                  />
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous review"
+                  onClick={() => setActive((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
+                  className="border border-line-dark p-2 text-paper/80 hover:border-teal hover:text-teal transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next review"
+                  onClick={() => setActive((prev) => (prev + 1) % testimonials.length)}
+                  className="border border-line-dark p-2 text-paper/80 hover:border-teal hover:text-teal transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

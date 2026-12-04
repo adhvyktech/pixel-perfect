@@ -1,5 +1,5 @@
 // Official client branding and genuine photography registry for D’Dezignz Interiors
-import logoUrl from "@/assets/ddezignz-logo.png";
+import logoUrl from "@/assets/ddezignz-logo-clean-transparent.png";
 import logoWithPhoneUrl from "@/assets/ddezignz-logo-with-phone.png";
 import deviBalaPortrait from "@/assets/devi-bala.png";
 

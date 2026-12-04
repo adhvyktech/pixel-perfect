@@ -1,8 +1,15 @@
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { images, deviBalaPortrait } from "@/content/images";
-import { articles, projects, imageOf } from "@/content/site";
-import { FeaturedProjects, ServiceIndex, Process, Capabilities } from "@/components/site/Sections";
+import { articles, projects, imageOf, site } from "@/content/site";
+import {
+  FeaturedProjects,
+  ServiceIndex,
+  Process,
+  Capabilities,
+  FactoryShowcase,
+  Testimonials,
+} from "@/components/site/Sections";
 import { Closing } from "@/components/site/Closing";
 import { Reveal, Label } from "@/components/site/Reveal";
 import { DotDiamond } from "@/components/site/Dots";
@@ -16,7 +23,9 @@ export function HomePage() {
       <FeaturedProjects />
       <ServiceIndex />
       <Process />
+      <FactoryShowcase />
       <Studio />
+      <Testimonials />
       <Capabilities />
       <Journal />
       <Closing />
@@ -60,9 +69,9 @@ function Hero() {
 
         <div className="mt-10 grid gap-8 border-t border-line-dark pt-8 md:grid-cols-12 md:items-end">
           <div className="anim-fade md:col-span-5" style={{ animationDelay: "700ms" }}>
-            <p className="font-display text-xl font-medium md:text-2xl">Interiors shaped around the way you live.</p>
+            <p className="font-display text-xl font-medium md:text-2xl">{site.tagline}</p>
             <p className="mt-3 max-w-md text-paper/75 leading-relaxed">
-              Thoughtful spatial planning. Distinctive materials. Spaces that feel unmistakably yours.
+              {site.subTagline}. From concept to factory-finished execution in Bengaluru.
             </p>
           </div>
           <div className="anim-fade flex flex-wrap items-center gap-6 md:col-span-4" style={{ animationDelay: "800ms" }}>
