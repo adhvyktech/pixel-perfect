@@ -25,7 +25,7 @@ export function Footer() {
           <p className="mt-5 font-display text-base font-medium text-paper">
             {site.tagline}
           </p>
-          <p className="mt-3 max-w-sm text-stone text-sm leading-relaxed">
+          <p className="mt-3 max-w-sm text-paper/75 text-sm leading-relaxed">
             {site.subTagline}. An interior design studio in Bengaluru with an in-house factory at Gattahalli.
           </p>
           <div className="mt-6 flex items-center gap-3 text-xs uppercase tracking-widest text-teal">
@@ -87,7 +87,7 @@ export function Footer() {
               </a>
             </li>
           ))}
-          <li className="pt-2 text-stone text-xs leading-relaxed">{site.address}</li>
+          <li className="pt-2 text-paper/75 text-xs leading-relaxed">{site.address}</li>
         </FooterCol>
 
         {/* Journal Index */}
@@ -103,10 +103,10 @@ export function Footer() {
       </div>
 
       {/* Copyright & Signoff */}
-      <div className="flex flex-col gap-4 border-t border-line-dark px-5 py-6 text-xs text-stone md:flex-row md:items-center md:justify-between md:px-10">
+      <div className="flex flex-col gap-4 border-t border-line-dark px-5 py-6 text-xs text-paper/70 md:flex-row md:items-center md:justify-between md:px-10">
         <span>© {new Date().getFullYear()} D’Dezignz Interiors. All rights reserved.</span>
         <DotDiamond />
-        <span className="label text-stone/80">Where Function Meets Beauty</span>
+        <span className="label text-paper/70">Where Function Meets Beauty</span>
       </div>
     </footer>
   );

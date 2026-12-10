@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Header } from "@/components/site/Header";
+import { SocialFeed } from "@/components/site/SocialFeed";
 import { Footer } from "@/components/site/Footer";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
 
@@ -17,6 +18,7 @@ export function Layout() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
+      <SocialFeed />
       <Footer />
     </>
   );

@@ -81,7 +81,7 @@ export function ProjectCanvas({ project, index }: { project: Project; index: num
         <span className="font-display text-[clamp(4rem,10vw,8.5rem)] font-bold leading-none tracking-tighter text-transparent [-webkit-text-stroke:1px_var(--teal)]">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <p className="label mt-4 text-stone">{project.category}</p>
+        <p className="label mt-4 text-paper/75">{project.category}</p>
         <h3 className="display-md mt-3">
           <Link to={`/projects/${project.slug}`} className="link-u">
             {project.title}
@@ -282,16 +282,16 @@ export function Process() {
                   <span
                     className={cn(
                       "font-display text-[clamp(4.5rem,8vw,7.5rem)] font-bold leading-none tracking-tighter transition-colors duration-500",
-                      isActive ? "text-teal" : "text-paper/20"
+                      isActive ? "text-teal" : "text-paper/35"
                     )}
                   >
                     {s.n}
                   </span>
-                  <span className="label text-stone/80 uppercase">{s.sub}</span>
+                  <span className="label text-paper/75 uppercase">{s.sub}</span>
                 </div>
 
                 <h3 className="mt-6 font-display text-2xl md:text-3xl font-semibold tracking-tight text-paper">{s.t}</h3>
-                <p className="mt-4 max-w-sm text-paper/75 leading-relaxed text-sm md:text-base">{s.d}</p>
+                <p className="mt-4 max-w-sm text-paper/85 leading-relaxed text-sm md:text-base">{s.d}</p>
               </li>
             );
           })}
@@ -413,7 +413,7 @@ export function Testimonials() {
           <div key={m.label} className="border-l-2 border-teal pl-5 py-1">
             <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-paper">{m.value}</p>
             <p className="mt-1 font-display text-sm font-semibold uppercase tracking-wider text-teal">{m.label}</p>
-            <p className="mt-1 text-xs text-stone">{m.detail}</p>
+            <p className="mt-1 text-xs text-paper/75">{m.detail}</p>
           </div>
         ))}
       </div>
@@ -437,7 +437,7 @@ export function Testimonials() {
             </span>
           </div>
 
-          <ul className="mt-8 space-y-2.5 text-sm text-paper/75">
+          <ul className="mt-8 space-y-2.5 text-sm text-paper/85">
             {reviewSummaryInsights.map((insight) => (
               <li key={insight} className="flex items-start gap-2.5">
                 <Check className="mt-0.5 size-4 shrink-0 text-teal" />
@@ -452,7 +452,7 @@ export function Testimonials() {
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line-dark pb-5">
               <div>
                 <p className="font-display text-xl font-semibold text-paper">{current.name}</p>
-                <p className="text-xs uppercase tracking-wider text-stone mt-0.5">{current.source}</p>
+                <p className="text-xs uppercase tracking-wider text-paper/75 mt-0.5">{current.source}</p>
               </div>
               <div className="flex items-center gap-1 text-teal" aria-label={`${current.rating} stars`}>
                 {Array.from({ length: current.rating }).map((_, i) => (
@@ -462,7 +462,7 @@ export function Testimonials() {
             </div>
 
             <p className="mt-6 font-display text-lg font-medium text-teal">“{current.highlight}”</p>
-            <blockquote className="mt-4 min-h-[7.5rem] text-paper/85 leading-relaxed text-sm md:text-base">
+            <blockquote className="mt-4 min-h-[7.5rem] text-paper/90 leading-relaxed text-sm md:text-base">
               {current.quote}
             </blockquote>
 

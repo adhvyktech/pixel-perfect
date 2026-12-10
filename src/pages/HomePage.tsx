@@ -11,6 +11,7 @@ import {
   Testimonials,
 } from "@/components/site/Sections";
 import { Closing } from "@/components/site/Closing";
+import { TransformationShowcase } from "@/components/site/TransformationShowcase";
 import { Reveal, Label } from "@/components/site/Reveal";
 import { DotDiamond } from "@/components/site/Dots";
 import { GalleryImage } from "@/components/lightbox/GalleryImage";
@@ -21,6 +22,7 @@ export function HomePage() {
       <Hero />
       <Manifesto />
       <FeaturedProjects />
+      <TransformationShowcase />
       <ServiceIndex />
       <Process />
       <FactoryShowcase />
@@ -48,7 +50,7 @@ function Hero() {
       <div className="absolute inset-0 grid-lines opacity-50" aria-hidden />
 
       <div className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-10 pt-32 md:px-10 md:pb-14">
-        <p className="label anim-fade flex items-center gap-3 text-teal" style={{ animationDelay: "200ms" }}>
+        <p className="label anim-fade flex items-center gap-3 text-[#2dd4d8] drop-shadow-xs" style={{ animationDelay: "200ms" }}>
           <DotDiamond /> Spatial / Form — Interior Design Studio, Bengaluru
         </p>
         <h1 className="display-xl mt-6">
@@ -69,8 +71,8 @@ function Hero() {
 
         <div className="mt-10 grid gap-8 border-t border-line-dark pt-8 md:grid-cols-12 md:items-end">
           <div className="anim-fade md:col-span-5" style={{ animationDelay: "700ms" }}>
-            <p className="font-display text-xl font-medium md:text-2xl">{site.tagline}</p>
-            <p className="mt-3 max-w-md text-paper/75 leading-relaxed">
+            <p className="font-display text-xl font-medium text-paper md:text-2xl">{site.tagline}</p>
+            <p className="mt-3 max-w-md text-paper/90 leading-relaxed">
               {site.subTagline}. From concept to factory-finished execution in Bengaluru.
             </p>
           </div>
@@ -84,8 +86,8 @@ function Hero() {
           </div>
           <div className="anim-fade hidden items-end justify-end gap-6 md:col-span-3 md:flex" style={{ animationDelay: "900ms" }}>
             <div className="text-right">
-              <p className="label text-stone">Collection</p>
-              <p className="font-display text-lg">{String(projects.length).padStart(2, "0")} projects</p>
+              <p className="label text-paper/80">Collection</p>
+              <p className="font-display text-lg text-paper">{String(projects.length).padStart(2, "0")} projects</p>
             </div>
             <a href="#manifesto" aria-label="Scroll to continue" className="flex flex-col items-center gap-2">
               <span className="relative h-14 w-px bg-paper/20">
@@ -179,7 +181,7 @@ function Journal() {
           {rest.slice(0, 5).map((a, i) => (
             <li key={a.slug} className="border-t border-line-dark">
               <Link to={`/journal/${a.slug}`} className="group flex items-baseline gap-4 py-5">
-                <span className="label text-stone">{String(i + 2).padStart(2, "0")}</span>
+                <span className="label text-paper/75">{String(i + 2).padStart(2, "0")}</span>
                 <span className="flex-1 font-display text-xl font-medium transition-colors group-hover:text-teal md:text-2xl">
                   {a.title}
                 </span>

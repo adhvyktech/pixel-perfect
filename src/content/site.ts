@@ -45,6 +45,18 @@ export const site = {
       url: "https://www.youtube.com/@DDezignz-s4c",
     },
   ] as const,
+  transformationReels: [
+    {
+      id: "DeClHBZzRDc",
+      title: "Full Home Transformation — Site to Finish",
+      url: "https://www.instagram.com/reel/DeClHBZzRDc/",
+    },
+    {
+      id: "DcduMnNEo_l",
+      title: "Spatial Makeover & Bespoke Joinery Reveal",
+      url: "https://www.instagram.com/reel/DcduMnNEo_l/",
+    },
+  ] as const,
   nav: [
     { to: "/", label: "Home" },
     { to: "/services", label: "Services" },
