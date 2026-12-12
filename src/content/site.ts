@@ -49,11 +49,17 @@ export const site = {
     {
       id: "DeClHBZzRDc",
       title: "Full Home Transformation — Site to Finish",
+      duration: "0:30",
+      videoSrc: "/videos/transformation-reel.mp4",
+      poster: "living" as ImageKey,
       url: "https://www.instagram.com/reel/DeClHBZzRDc/",
     },
     {
       id: "DcduMnNEo_l",
       title: "Spatial Makeover & Bespoke Joinery Reveal",
+      duration: "0:33",
+      videoSrc: "/videos/transformation-reel-2.mp4",
+      poster: "kitchen" as ImageKey,
       url: "https://www.instagram.com/reel/DcduMnNEo_l/",
     },
   ] as const,
